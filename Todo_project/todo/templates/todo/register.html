@@ -1,0 +1,65 @@
+{% extends "todo/base.html" %}
+
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+{% endblock %}
+
+{% block content %}
+   <!-- From Uiverse.io by JohnnyCSilva --> 
+<div class="form-wrapper">
+    <form method="POST" action="{% url 'register' %}" class="form">
+        {% csrf_token %}
+        <p class="title">Register </p>
+        <p class="message">Signup now and get full access to our app. </p>
+            <div class="flex">
+            <label>
+                <input name="first_name" placeholder="" type="text" class="input" required>
+                <span>Firstname</span>
+            </label>
+
+            <label>
+                <input name="last_name" placeholder="" type="text" class="input">
+                <span>Lastname</span>
+            </label>
+        </div>  
+                        
+        <label>
+            <input name="username" placeholder="" type="text" class="input" required>
+            <span>username</span>
+        </label> 
+            
+        <label>
+            <input name="email" placeholder="" type="email" class="input" required>
+            <span>Email</span>
+        </label> 
+            
+        <label>
+            <input name="password1" placeholder="" type="password" class="input" required>
+            <span>Password</span>
+        </label>
+        <label>
+            <input name="password2" placeholder="" type="password" class="input" required>
+            <span>Confirm password</span>
+        
+            {% if form.errors %}
+        <ul class="text-danger">
+            {% for field in form %}
+            {% for error in field.errors %}
+                <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+            {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        </label>
+        <button class="submit">Submit</button>
+        <p class="signin">Already have an acount ? <a href="{% url 'login' %}">Signin</a> </p>
+    </form>
+</div>
+{% endblock %}

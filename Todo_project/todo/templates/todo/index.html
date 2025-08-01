@@ -1,0 +1,61 @@
+{% extends "todo/base.html" %}
+{% load static %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    {% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TODO Dashboard</title>
+    <style>
+        table, th, td { border: 1px solid #ccc; border-collapse: collapse; padding: 10px; }
+        .form-wrapper { background: #e3f3f6; padding: 20px; border-radius: 10px; width: 250px; float: left; margin-right: 30px; }
+        .form-wrapper input, select { width: 100%; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="form-wrapper">
+        <h2>Add New TODO</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">ADD</button>
+        </form>
+    </div>
+
+    <div class="todo-table">
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Action</th>
+            </tr>
+            {% for todo in todos %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ todo.title }}</td>
+                <td>
+                    {% if todo.status == 'C' %}
+                        ✅
+                    {% else %}
+                        ⏰
+                    {% endif %}
+                </td>
+                <td>{{ todo.priority }}</td>
+                <td>
+                    <a href="{% url 'delete_todo' todo.id %}">🗑️</a>
+                    <a href="{% url 'toggle_status' todo.id %}">
+                        {% if todo.status == 'C' %}⏰{% else %}✅{% endif %}
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
+
+{% endblock %}
